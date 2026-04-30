@@ -4,98 +4,303 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Does Jeremie Love Me?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-1: #ffe4ec;
+    --pink-2: #ffd1dc;
+    --pink-3: #ffb6c1;
+    --pink-4: #ff8fab;
+    --rose: #e91e63;
+    --rose-deep: #c2185b;
+  }
+
+  html, body { height: 100%; }
 
   body {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #ffe4ec 0%, #ffd1dc 50%, #ffb6c1 100%);
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #ffd1dc, #ffb6c1, #ffc7d8, #ffe4ec);
+    background-size: 400% 400%;
+    animation: bgShift 18s ease infinite;
     padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floating-hearts span {
+    position: absolute;
+    bottom: -40px;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: rise linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(233, 30, 99, 0.25));
+  }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.85; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
   }
 
   .card {
-    background: #fff;
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    box-shadow: 0 20px 60px rgba(255, 100, 130, 0.25);
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 2.75rem 2.25rem;
+    box-shadow:
+      0 25px 70px rgba(255, 100, 130, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.4) inset;
     text-align: center;
-    max-width: 420px;
+    max-width: 460px;
     width: 100%;
+    animation: cardIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .title-mark {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    animation: pulse 1.6s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
   }
 
   h1 {
-    font-size: 1.9rem;
-    color: #c2185b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    color: #a64468;
+    font-size: 0.95rem;
     margin-bottom: 1.75rem;
-    line-height: 1.3;
+    font-weight: 500;
   }
 
   button {
-    background: linear-gradient(135deg, #ff6b9d 0%, #ff4b7d 100%);
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff4b7d 50%, #e91e63 100%);
+    background-size: 200% 200%;
     color: #fff;
     border: none;
-    padding: 1rem 2.25rem;
-    font-size: 1.15rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
     font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.4px;
     border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(255, 75, 125, 0.4);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:
+      0 8px 22px rgba(255, 75, 125, 0.45),
+      0 0 0 0 rgba(255, 75, 125, 0.5);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-position 0.4s ease;
   }
 
   button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(255, 75, 125, 0.5);
+    transform: translateY(-3px);
+    background-position: 100% 0%;
+    box-shadow: 0 14px 30px rgba(255, 75, 125, 0.55);
   }
 
-  button:active { transform: translateY(0); }
+  button:active { transform: translateY(-1px) scale(0.98); }
+
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
 
   .answer {
-    margin-top: 2rem;
-    font-size: 3.5rem;
-    font-weight: 800;
-    color: #e91e63;
+    margin-top: 1.75rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rose);
+    min-height: 3.2rem;
+    line-height: 1.25;
     opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: translateY(8px) scale(0.9);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 2px 8px rgba(233, 30, 99, 0.15);
   }
 
   .answer.show {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
+  }
+
+  .answer.pop {
+    animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(0.7); opacity: 0; }
+    60%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
   }
 
   .hearts {
-    margin-top: 0.75rem;
-    font-size: 1.5rem;
+    margin-top: 0.6rem;
+    font-size: 1.6rem;
+    letter-spacing: 0.4rem;
     opacity: 0;
-    transition: opacity 0.6s ease 0.2s;
+    transition: opacity 0.6s ease 0.15s;
   }
 
   .hearts.show { opacity: 1; }
+
+  .hearts span {
+    display: inline-block;
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  .hearts span:nth-child(2) { animation-delay: 0.15s; }
+  .hearts span:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .footer-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #b56b86;
+    font-style: italic;
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 2.1rem; }
+    .answer { font-size: 1.85rem; }
+    .card { padding: 2.25rem 1.5rem; }
+  }
 </style>
 </head>
 <body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
   <main class="card">
+    <div class="title-mark">&#x1F495;</div>
     <h1>Does Jeremie love me?</h1>
-    <button id="ask">Click to find out</button>
-    <div id="answer" class="answer">YES</div>
-    <div id="hearts" class="hearts">&#x2764;&#xFE0F; &#x2764;&#xFE0F; &#x2764;&#xFE0F;</div>
+    <p class="subtitle">Tap the button and let the universe answer</p>
+    <button id="ask">Tell me &#x2728;</button>
+    <div id="answer" class="answer"></div>
+    <div id="hearts" class="hearts">
+      <span>&#x2764;&#xFE0F;</span><span>&#x2764;&#xFE0F;</span><span>&#x2764;&#xFE0F;</span>
+    </div>
+    <div class="footer-note">spoiler: it&rsquo;s always yes &#x1F49D;</div>
   </main>
 
   <script>
-    const button = document.getElementById('ask');
-    const answer = document.getElementById('answer');
-    const hearts = document.getElementById('hearts');
+    const messages = [
+      "Yes, head over heels \u{1F495}",
+      "Absolutely, madly in love \u{1F498}",
+      "More than words can say \u{1F49D}",
+      "Yes — you’re his whole world \u{1F30D}\u{2764}\u{FE0F}",
+      "Without a doubt \u{1F970}",
+      "Forever and always \u{1F48C}",
+      "Yes, every single day \u{1F305}",
+      "He’s totally smitten \u{1F60D}",
+      "More than yesterday, less than tomorrow \u{1F31F}",
+      "Yes — to the moon and back \u{1F319}",
+      "He thinks about you constantly \u{1F4AD}\u{2764}\u{FE0F}",
+      "You’re his favorite person \u{1F495}",
+      "Yes — it’s written in the stars ✨",
+      "100% confirmed by the heart-o-meter \u{1F49E}",
+      "Yes, and he’s lucky to have you \u{1F340}",
+      "Loves you to pieces \u{1F49E}",
+      "Of course — you light up his life \u{1F56F}\u{FE0F}",
+      "Yes, completely and utterly \u{1F60A}\u{1F496}",
+      "He’s already counting the minutes till he sees you ⏳\u{1F49C}",
+      "Yes — you’re his happy place \u{1F3E1}\u{2764}\u{FE0F}"
+    ];
+
+    const button  = document.getElementById('ask');
+    const answer  = document.getElementById('answer');
+    const hearts  = document.getElementById('hearts');
+
+    let lastIndex = -1;
+
+    function pickMessage() {
+      if (messages.length <= 1) return messages[0];
+      let i;
+      do { i = Math.floor(Math.random() * messages.length); }
+      while (i === lastIndex);
+      lastIndex = i;
+      return messages[i];
+    }
 
     button.addEventListener('click', () => {
-      answer.classList.add('show');
+      answer.textContent = pickMessage();
+      answer.classList.remove('pop');
+      void answer.offsetWidth;
+      answer.classList.add('show', 'pop');
       hearts.classList.add('show');
+      burstHearts();
     });
+
+    // Floating ambient hearts
+    const heartGlyphs = ['❤️', '\u{1F495}', '\u{1F496}', '\u{1F497}', '\u{1F49E}', '\u{1F49D}'];
+    const container = document.querySelector('.floating-hearts');
+
+    function spawnHeart(burst = false) {
+      const el = document.createElement('span');
+      el.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
+      const size = 0.9 + Math.random() * 1.6;
+      el.style.fontSize = size + 'rem';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const duration = 6 + Math.random() * 7;
+      el.style.animationDuration = duration + 's';
+      if (burst) el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000 + 500);
+    }
+
+    function burstHearts() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => spawnHeart(true), i * 70);
+      }
+    }
+
+    // Ambient stream
+    setInterval(spawnHeart, 600);
+    for (let i = 0; i < 6; i++) spawnHeart();
   </script>
 </body>
 </html>
