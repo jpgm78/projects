@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How am I doing?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --peach-1: #fff4e0;
+    --peach-2: #ffe2bd;
+    --peach-3: #ffd28a;
+    --sky:     #a7d8ff;
+    --gold:    #f5a623;
+    --gold-deep: #d97706;
+    --ink:     #4a3a1f;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #fff4e0, #ffe2bd, #ffd28a, #ffc99c, #a7d8ff);
+    background-size: 400% 400%;
+    animation: bgShift 20s ease infinite;
+    padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .floating-sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floating-sparkles span {
+    position: absolute;
+    bottom: -40px;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: rise linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(245, 166, 35, 0.3));
+  }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 2.75rem 2.25rem;
+    box-shadow:
+      0 25px 70px rgba(245, 166, 35, 0.28),
+      0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+    animation: cardIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .title-mark {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    animation: pulse 1.8s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.15) rotate(8deg); }
+  }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-deep);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    color: #8a6a2c;
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+    font-weight: 500;
+  }
+
+  button {
+    background: linear-gradient(135deg, #ffb347 0%, #f5a623 50%, #d97706 100%);
+    background-size: 200% 200%;
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.4px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow:
+      0 8px 22px rgba(217, 119, 6, 0.4),
+      0 0 0 0 rgba(217, 119, 6, 0.5);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-position 0.4s ease;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    background-position: 100% 0%;
+    box-shadow: 0 14px 30px rgba(217, 119, 6, 0.5);
+  }
+
+  button:active { transform: translateY(-1px) scale(0.98); }
+
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .answer {
+    margin-top: 1.75rem;
+    font-family: 'Caveat', cursive;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold-deep);
+    min-height: 3.2rem;
+    line-height: 1.25;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 2px 8px rgba(245, 166, 35, 0.18);
+  }
+
+  .answer.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .answer.pop {
+    animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(0.7); opacity: 0; }
+    60%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .sparkles-row {
+    margin-top: 0.6rem;
+    font-size: 1.6rem;
+    letter-spacing: 0.4rem;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.15s;
+  }
+
+  .sparkles-row.show { opacity: 1; }
+
+  .sparkles-row span {
+    display: inline-block;
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+  .sparkles-row span:nth-child(2) { animation-delay: 0.18s; }
+  .sparkles-row span:nth-child(3) { animation-delay: 0.36s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .footer-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #a07a3a;
+    font-style: italic;
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 2.4rem; }
+    .answer { font-size: 2rem; }
+    .card { padding: 2.25rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="floating-sparkles" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="title-mark">&#x1F31F;</div>
+    <h1>How am I doing?</h1>
+    <p class="subtitle">Tap the button for a little boost</p>
+    <button id="ask">Hit me with it &#x2728;</button>
+    <div id="answer" class="answer"></div>
+    <div id="sparkles" class="sparkles-row">
+      <span>&#x2728;</span><span>&#x1F31F;</span><span>&#x2728;</span>
+    </div>
+    <div class="footer-note">spoiler: you&rsquo;re doing better than you think &#x1F49B;</div>
+  </main>
+
+  <script>
+    const messages = [
+      "You’re doing better than you think \u{1F31F}",
+      "Small steps still count — keep going \u{1F463}",
+      "Progress, not perfection ✨",
+      "You’ve handled 100% of your hard days so far \u{1F4AA}",
+      "Future-you is already proud \u{1F49B}",
+      "Rest is productive too \u{1F33F}",
+      "Showing up is half the battle — and you did \u{1F31E}",
+      "You’re exactly where you need to be \u{1F30C}",
+      "Quiet wins still count as wins \u{1F947}",
+      "You’re allowed to be a work in progress \u{1F6E0}\u{FE0F}",
+      "Trust the timing of your life ⏳",
+      "Your effort is not invisible \u{1F441}\u{FE0F}✨",
+      "Tough days build sturdy people \u{1F333}",
+      "You’re growing, even on the slow days \u{1F331}",
+      "Be proud of how far you’ve come \u{1F5FB}",
+      "You’ve got this — and a backup plan too \u{1F4A1}",
+      "One good decision at a time \u{1F44C}",
+      "You’re the main character today \u{1F3AC}",
+      "Keep going — the view gets better \u{1F30B}",
+      "You’re doing great, seriously \u{1F49B}"
+    ];
+
+    const button   = document.getElementById('ask');
+    const answer   = document.getElementById('answer');
+    const sparkles = document.getElementById('sparkles');
+
+    let lastIndex = -1;
+
+    function pickMessage() {
+      if (messages.length <= 1) return messages[0];
+      let i;
+      do { i = Math.floor(Math.random() * messages.length); }
+      while (i === lastIndex);
+      lastIndex = i;
+      return messages[i];
+    }
+
+    button.addEventListener('click', () => {
+      answer.textContent = pickMessage();
+      answer.classList.remove('pop');
+      void answer.offsetWidth;
+      answer.classList.add('show', 'pop');
+      sparkles.classList.add('show');
+      burstSparkles();
+    });
+
+    // Floating ambient sparkles
+    const sparkleGlyphs = ['✨', '\u{1F31F}', '⭐', '\u{1F4AB}', '\u{1F506}', '\u{1F31E}'];
+    const container = document.querySelector('.floating-sparkles');
+
+    function spawnSparkle(burst = false) {
+      const el = document.createElement('span');
+      el.textContent = sparkleGlyphs[Math.floor(Math.random() * sparkleGlyphs.length)];
+      const size = 0.9 + Math.random() * 1.6;
+      el.style.fontSize = size + 'rem';
+      el.style.left = (Math.random() * 100) + 'vw';
+      const duration = 6 + Math.random() * 7;
+      el.style.animationDuration = duration + 's';
+      if (burst) el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000 + 500);
+    }
+
+    function burstSparkles() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => spawnSparkle(true), i * 70);
+      }
+    }
+
+    // Ambient stream
+    setInterval(spawnSparkle, 600);
+    for (let i = 0; i < 6; i++) spawnSparkle();
+  </script>
+</body>
+</html>
